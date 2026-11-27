@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🐘%3C/text%3E%3C/svg%3E">
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+<title>Yoté — jogue em 3D e aprenda</title>
+<style>
+:root{--bg:#f6efe2;--fg:#2a2118;--mu:#6b5d4d;--cd:#fff9ee;--ln:#e0d2b8;--ac:#b4491f;--g:#e8b04b;--bt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17110d;--fg:#f3eadb;--mu:#b9a993;--cd:#241b15;--ln:#3b2c21;--ac:#ec7d4e;--bt:#1b0e07}}
+:root[data-theme="dark"]{--bg:#17110d;--fg:#f3eadb;--mu:#b9a993;--cd:#241b15;--ln:#3b2c21;--ac:#ec7d4e;--bt:#1b0e07}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Georgia,"Times New Roman",serif}
+main{max-width:820px;margin:0 auto;padding:20px 18px 56px}
+h1,h2,h3{font-family:"Trebuchet MS",Verdana,sans-serif;line-height:1.2}
+h1{font-size:clamp(3rem,13vw,5rem);margin:.1em 0;color:var(--ac);letter-spacing:-.03em;animation:up .9s both}
+h2{font-size:1.5rem;margin:2.2em 0 .5em}
+h3{font-size:1.05rem;margin:0 0 .3em}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+@keyframes fl{50%{transform:translateY(-14px) rotate(8deg)}}
+.hero{position:relative;padding:8px 0 4px}
+.lead{font-size:1.15rem;color:var(--mu);max-width:30em}
+.orb{position:absolute;border-radius:50%;animation:fl 4s ease-in-out infinite;box-shadow:0 12px 18px rgba(0,0,0,.28)}
+.o1{right:8%;top:10px;width:58px;height:58px;background:radial-gradient(circle at 35% 30%,#7a6a58,#1a1410 62%)}
+.o2{right:20%;top:56px;width:44px;height:44px;background:radial-gradient(circle at 35% 30%,#fff,#d9c9a6 66%);animation-delay:-2s}
+.facts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.facts span{background:var(--cd);border:1px solid var(--ln);border-radius:999px;padding:4px 14px;font:.9rem "Trebuchet MS",Verdana,sans-serif}
+.btn{background:var(--ac);color:var(--bt);display:inline-block;text-decoration:none;border:0;border-radius:999px;padding:10px 18px;font:700 .95rem "Trebuchet MS",Verdana,sans-serif;cursor:pointer;transition:transform .15s}
+.btn:active{transform:scale(.96)}
+.btn.o{background:transparent;color:var(--ac);border:1px solid var(--ac)}
+.card{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:16px 18px}
+.hud{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.pl{flex:1;min-width:150px;border:2px solid var(--ln);border-radius:12px;padding:8px 12px;background:var(--cd);transition:.3s;font:.9rem "Trebuchet MS",Verdana,sans-serif}
+.pl.on{border-color:var(--ac);box-shadow:0 0 16px rgba(236,125,78,.45)}
+.pl i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:6px;vertical-align:-2px;border:1px solid #888}
+.d0{background:#1a1410}.d1{background:#f0e5cc}
+#cv{position:relative;aspect-ratio:1.15;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#5a4330,#1d140e 75%);touch-action:manipulation}
+#cv canvas{width:100%;height:100%;display:block}
+#msg{min-height:3em;margin:10px 0 6px;font-weight:700}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:.9rem "Trebuchet MS",Verdana,sans-serif}
+#tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+#tabs button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--cd);color:var(--fg);font-weight:700;cursor:pointer}
+#tabs button.on{background:var(--ac);color:var(--bt);border-color:var(--ac)}
+#chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+#chat{display:flex;flex-direction:column;gap:8px;max-height:340px;overflow:auto;padding:4px 2px}
+.b{max-width:88%;padding:9px 14px;border-radius:16px;white-space:pre-wrap;font-size:.98rem;animation:up .4s both}
+.bu{align-self:flex-end;background:var(--ac);color:var(--bt)}
+.bb{align-self:flex-start;background:var(--cd);border:1px solid var(--ln)}
+#fm{display:flex;gap:8px;margin-top:10px}
+#q{flex:1;min-width:0;padding:10px 14px;border-radius:999px;border:1px solid var(--ln);background:var(--cd);color:var(--fg);font:1rem Georgia,serif}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.orb,h1{animation:none}}
+.mu{color:var(--mu)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px;border-radius:4px}
+a{color:var(--ac)}
+.skip{position:absolute;left:-999px;top:0;background:var(--cd);padding:10px 14px;z-index:30}.skip:focus{left:8px}
+#cb{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:680px;margin:0 auto;z-index:20;display:flex;gap:12px;align-items:center;background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px 16px;box-shadow:0 8px 28px rgba(0,0,0,.3);font:.9rem/1.45 "Trebuchet MS",Verdana,sans-serif}#cb[hidden]{display:none}#cb p{margin:0}
+details{background:var(--cd);border:1px solid var(--ln);border-radius:12px;padding:6px 16px;margin:8px 0}summary{cursor:pointer;font:700 1rem "Trebuchet MS",Verdana,sans-serif;padding:10px 0;min-height:44px}details p{margin:.6em 0;font-size:.95rem}
+.ph{font-weight:inherit}
+.cs{display:block;margin-top:8px;font-size:.85rem;color:var(--mu)}
+.lk{background:none;border:0;color:var(--ac);text-decoration:underline;cursor:pointer;font:inherit;padding:8px 4px;min-height:44px}
+.btn{min-height:44px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.b{animation:none}}
+footer{margin-top:3em;border-top:1px solid var(--ln);padding-top:1em;color:var(--mu);font-size:.9rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<main id="main">
+<div class="hero"><span class="orb o1" aria-hidden="true"></span><span class="orb o2" aria-hidden="true"></span>
+<p class="mu" style="margin:0;font-family:Trebuchet MS,sans-serif">Jogo tradicional da África Ocidental</p>
+<h1>Yoté</h1>
+<p class="lead">Um jogo de captura rápido, com viradas surpreendentes. Jogue em um tabuleiro 3D, aprenda passo a passo e tire dúvidas com o assistente.</p>
+<div class="facts"><span>👥 2 jogadores</span><span>⏱️ ~10 min</span><span>🔲 5×6</span><span>⚫⚪ 12 peças cada</span></div>
+<a class="btn" href="#jogo">▶ Jogar agora</a>
+</div>
+
+<h2 id="jogo">Tabuleiro 3D</h2>
+<div class="hud"><div class="pl" id="p0"><i class="d0"></i><b>Ébano</b><br><span id="c0"></span></div><div class="pl" id="p1"><i class="d1"></i><b>Marfim</b><br><span id="c1"></span></div></div>
+<div id="cv" tabindex="0" role="application" aria-label="Tabuleiro 3D do Yoté, 5 linhas por 6 colunas. Use as setas para escolher uma casa e Enter para jogar."></div>
+<div id="msg" role="status" aria-live="polite">Role até aqui para ver as peças caírem.</div>
+<div class="row"><button class="btn" id="nv">Novo jogo</button><label><input type="checkbox" id="ai"> Marfim é o computador</label></div>
+
+<h2>Tutorial passo a passo</h2>
+<div id="tabs"></div>
+<div class="card"><h3 id="tt"></h3><p id="tx" style="margin:.3em 0 .8em"></p><button class="btn" id="pr"></button></div>
+
+<h2 id="ajuda">Tire suas dúvidas</h2>
+<p class="mu" style="margin:0">Pergunte ao assistente sobre regras, origem ou estratégia.</p>
+<div id="chips"></div>
+<div id="chat" role="log" aria-live="polite"></div>
+<form id="fm"><input id="q" aria-label="Sua dúvida sobre o Yoté" placeholder="Digite sua dúvida…" autocomplete="off" maxlength="300"><button class="btn">Enviar</button></form>
+<label class="cs"><input type="checkbox" id="ok" form="fm" required> Concordo que minha pergunta seja enviada à IA Claude (Anthropic) para gerar a resposta. Não digite dados pessoais. <a href="#privacidade">Política de Privacidade</a></label>
+
+<h2>Origem e curiosidades</h2>
+<div class="grid">
+<div class="card rv"><h3>🌍 De onde vem</h3><p>É um jogo tradicional da África Ocidental, ligado sobretudo ao Senegal, Mali e Burkina Faso. Não há registro preciso de quando surgiu: foi passando de geração em geração.</p></div>
+<div class="card rv"><h3>🪨 Pedrinhas no chão</h3><p>Tradicionalmente se jogava com pedrinhas e gravetos, em tabuleiros riscados ou cavados no chão. Qualquer coisa que distinguisse as duas cores servia de peça.</p></div>
+<div class="card rv"><h3>🎲 Jogo de aposta</h3><p>É muito conhecido como jogo de aposta, por causa do ritmo veloz e das viradas inesperadas: uma única captura tira duas peças.</p></div>
+<div class="card rv"><h3>🗣️ O verbo “yoter”</h3><p>Um registro etnográfico de 1955 conta que o jogo era tão popular no Senegal que foi “afrancesado” e deu origem ao verbo yoter.</p></div>
+<div class="card rv"><h3>👨‍👩‍👧 Jogos parentes</h3><p>O Choko, da Gâmbia, usa tabuleiro 5×5. O Wali divide o mesmo tabuleiro, mas gira em torno de alinhamentos. A captura por salto lembra as damas.</p></div>
+<div class="card rv"><h3>🐫 Nomes das peças</h3><p>Algumas versões comerciais chamam as peças de camelos ou elefantes. A graça do jogo é o tabuleiro começar vazio, sem posição inicial.</p></div>
+</div>
+<h2 id="legal">Informações legais</h2>
+<p class="mu" style="margin:0 0 10px">Última atualização: 25 de novembro de 2026.</p>
+<details id="privacidade"><summary>Política de Privacidade</summary>
+<p><b>Quem somos.</b> O controlador dos dados é <span class="ph" data-f="nome"></span>. Contato para assuntos de privacidade: <span class="ph" data-f="mail"></span>.</p>
+<p><b>Dados que coletamos.</b> Nenhum cadastro, e-mail, telefone ou formulário de contato. Coletamos só o necessário: a única entrada de texto é a pergunta que você digita no assistente.</p>
+<p><b>Assistente de IA.</b> Ao marcar a caixa de consentimento e enviar uma pergunta, o texto (e as últimas mensagens da conversa) é enviado ao Claude, da Anthropic, para gerar a resposta, o que pode envolver transferência internacional de dados. Não digite dados pessoais ou sensíveis. Este site não guarda a conversa: ela some ao recarregar a página. As respostas são automáticas e podem conter erros.</p>
+<p><b>Terceiros.</b> A biblioteca 3D é carregada do cdnjs (Cloudflare) e a página é hospedada em claude.ai. Ao acessar, esses provedores podem receber seu endereço IP e dados do navegador, conforme as políticas deles. Não usamos analytics, publicidade nem conteúdo incorporado de redes sociais.</p>
+<p><b>Seus direitos (LGPD, art. 18).</b> Você pode pedir confirmação de tratamento, acesso, correção, eliminação, portabilidade, informações sobre compartilhamento e revogar o consentimento, escrevendo para o e-mail acima. Também pode reclamar à ANPD.</p>
+<p><b>Crianças e adolescentes.</b> O site é educativo e pode ser acessado por menores. Não pedimos dados de cadastro. Recomendamos que menores usem o assistente com acompanhamento de um responsável.</p></details>
+<details id="termos"><summary>Termos de Uso</summary>
+<p><b>Uso.</b> O site é gratuito, para fins pessoais e educativos. Ao usá-lo, você concorda com estes termos.</p>
+<p><b>Conteúdo.</b> As regras do Yoté variam por região e as informações de origem vêm de fontes públicas, podendo ter imprecisões. O assistente de IA gera respostas automáticas que podem errar e não substituem consulta profissional.</p>
+<p><b>Uso proibido.</b> Não é permitido usar o site para fins ilícitos, tentar sobrecarregá-lo ou burlar seus recursos.</p>
+<p><b>Propriedade intelectual.</b> Textos, design e código do site pertencem a <span class="ph" data-f="nome"></span>, salvo indicação em contrário. O jogo Yoté é tradicional; marcas citadas pertencem a seus titulares.</p>
+<p><b>Sem avaliações falsas.</b> Este site não exibe notas nem depoimentos. Se exibir no futuro, serão de pessoas reais, sem pagamento nem edição para favorecer.</p>
+<p><b>Responsabilidade e lei aplicável.</b> No limite da lei, o site é oferecido “como está”. Aplicam-se as leis do Brasil, ressalvado o foro do domicílio do consumidor.</p></details>
+<details id="cookies"><summary>Política de Cookies</summary>
+<p>Cookies são pequenos arquivos que sites guardam no seu navegador. Este site não define cookies de publicidade, perfilamento ou análise e não usa analytics. Guardamos no navegador apenas a sua escolha de fechar o aviso de cookies.</p>
+<p>A hospedagem (claude.ai) e o provedor da biblioteca 3D (cdnjs) podem usar tecnologias técnicas e de segurança próprias; consulte as políticas deles.</p>
+<p>Se um dia usarmos cookies não essenciais (como analytics), pediremos seu consentimento antes, com opção de recusar tão fácil quanto aceitar. Você pode apagar ou bloquear cookies nas configurações do navegador.</p></details>
+<details id="reembolso"><summary>Política de Reembolso</summary>
+<p>Este site é gratuito: não vende produtos nem serviços e não faz cobranças, então não há reembolsos. Se passarmos a cobrar, publicaremos aqui a política completa, incluindo o direito de arrependimento de 7 dias em compras à distância (CDC, art. 49).</p></details>
+<footer><nav aria-label="Informações legais"><a href="#privacidade">Privacidade</a> · <a href="#termos">Termos</a> · <a href="#cookies">Cookies</a> · <a href="#reembolso">Reembolso</a> · <button class="lk" id="ckre">Preferências de cookies</button></nav><p>Pegue 24 pedrinhas ou jogue aqui mesmo. Boa partida! 🐘</p></footer>
+<div id="cb" role="region" aria-label="Aviso de cookies"><p>🍪 Este site <b>não usa cookies de publicidade nem analytics</b>. Guardamos só a sua escolha de fechar este aviso. <a href="#cookies">Política de cookies</a></p><button class="btn" id="ckok">Entendi</button></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)},N=['Ébano','Marfim'],DR=[[1,0],[-1,0],[0,1],[0,-1]],R=.23,API={};
+var g=Array(30).fill(-1),M=[],A=[],RG=[],hand=[12,12],turn=0,ph=0,sel=-1,over=false,AI=false;
+function ib(c,r){return c>=0&&c<6&&r>=0&&r<5}
+function cx(i){return i%6-2.5}
+function cz(i){return((i/6)|0)-2}
+function ids(p){var o=[];g.forEach(function(v,i){if(v==p)o.push(i)});return o}
+function tot(p){return hand[p]+ids(p).length}
+function msg(t){$('#msg').textContent=t}
+function hud(){for(var p=0;p<2;p++){$('#c'+p).textContent=hand[p]+' na mão · '+ids(p).length+' na mesa';$('#p'+p).classList.toggle('on',turn==p&&!over)}}
+function lg(i){var p=g[i],c=i%6,r=(i/6)|0,mv=[],jp=[];DR.forEach(function(d){var c2=c+d[0],r2=r+d[1];if(!ib(c2,r2))return;var j=r2*6+c2;if(g[j]<0)mv.push(j);else if(g[j]!=p){var c3=c2+d[0],r3=r2+d[1];if(ib(c3,r3)&&g[r3*6+c3]<0)jp.push({m:j,to:r3*6+c3})}});return{mv:mv,jp:jp}}
+function can(p){return(hand[p]>0&&g.indexOf(-1)>=0)||ids(p).some(function(i){var L=lg(i);return L.mv.length+L.jp.length})}
+function vul(j,p,f){var c=j%6,r=(j/6)|0;return DR.some(function(d){return ib(c+d[0],r+d[1])&&ib(c-d[0],r-d[1])&&g[(r+d[1])*6+c+d[0]]==1-p&&(g[(r-d[1])*6+c-d[0]]<0||(r-d[1])*6+c-d[0]==f)})}
+function init(){
+var T=THREE,el=$('#cv'),rn=new T.WebGLRenderer({antialias:true,alpha:true}),sc=new T.Scene(),cam=new T.PerspectiveCamera(36,1.15,.1,60),i,c,r;
+rn.setPixelRatio(Math.min(devicePixelRatio,2));rn.shadowMap.enabled=true;rn.shadowMap.type=T.PCFSoftShadowMap;rn.outputEncoding=T.sRGBEncoding;rn.toneMapping=T.ACESFilmicToneMapping;rn.toneMappingExposure=1.15;el.appendChild(rn.domElement);
+cam.position.set(0,8.8,5.9);
+sc.add(new T.HemisphereLight(0xfff1d6,0x4a3220,.8));
+var dl=new T.DirectionalLight(0xfff0d8,1);dl.position.set(-4,9,5);dl.castShadow=true;dl.shadow.mapSize.set(1024,1024);dl.shadow.bias=-.0004;var sh=dl.shadow.camera;sh.left=sh.bottom=-5;sh.right=sh.top=5;sc.add(dl);
+var bx=new T.Mesh(new T.BoxGeometry(7.4,.5,6.4),new T.MeshStandardMaterial({color:0x5a3a1e,roughness:.7}));bx.position.y=-.25;bx.castShadow=bx.receiveShadow=true;sc.add(bx);
+var sd=new T.Mesh(new T.PlaneGeometry(40,40),new T.ShadowMaterial({opacity:.3}));sd.rotation.x=-Math.PI/2;sd.position.y=-.5;sd.receiveShadow=true;sc.add(sd);
+var cv=document.createElement('canvas');cv.width=720;cv.height=620;var x=cv.getContext('2d'),gr=x.createLinearGradient(0,0,720,620);
+gr.addColorStop(0,'#b98a52');gr.addColorStop(.5,'#a87743');gr.addColorStop(1,'#95662f');x.fillStyle=gr;x.fillRect(0,0,720,620);
+for(i=0;i<150;i++){x.strokeStyle='rgba(60,35,12,'+Math.random()*.12+')';x.lineWidth=.5+Math.random()*2;var y0=Math.random()*620;x.beginPath();x.moveTo(0,y0);x.bezierCurveTo(240,y0+Math.random()*16-8,480,y0+Math.random()*16-8,720,y0+Math.random()*10-5);x.stroke()}
+for(r=0;r<5;r++)for(c=0;c<6;c++){var ox=110+c*100,oy=110+r*100,rg=x.createRadialGradient(ox,oy,4,ox,oy,40);rg.addColorStop(0,'rgba(35,18,6,.55)');rg.addColorStop(.8,'rgba(35,18,6,.3)');rg.addColorStop(1,'rgba(35,18,6,0)');x.fillStyle=rg;x.beginPath();x.arc(ox,oy,40,0,7);x.fill()}
+x.strokeStyle='rgba(40,22,8,.75)';x.lineWidth=3;x.beginPath();for(i=0;i<7;i++){x.moveTo(60+i*100,60);x.lineTo(60+i*100,560)}for(i=0;i<6;i++){x.moveTo(60,60+i*100);x.lineTo(660,60+i*100)}x.stroke();
+var tx=new T.CanvasTexture(cv);tx.encoding=T.sRGBEncoding;tx.anisotropy=8;
+var top=new T.Mesh(new T.PlaneGeometry(7.2,6.2),new T.MeshStandardMaterial({map:tx,roughness:.65}));top.rotation.x=-Math.PI/2;top.position.y=.002;top.receiveShadow=true;sc.add(top);
+var pg=new T.SphereGeometry(.4,32,20),mt=[new T.MeshPhysicalMaterial({color:0x1a1410,roughness:.3,clearcoat:.7,clearcoatRoughness:.2}),new T.MeshPhysicalMaterial({color:0xf0e5cc,roughness:.35,clearcoat:.5,clearcoatRoughness:.3})];
+function mk(i,p,dl){g[i]=p;var m=new T.Mesh(pg,mt[p].clone());m.scale.set(1,.58,1);m.castShadow=true;m.position.set(cx(i),5.5+Math.random()*1.5,cz(i));m.s='d';m.vy=0;m.wb=Math.random()-.5;m.ix=i;m.dl=dl;m.visible=!dl;sc.add(m);A.push(m);M[i]=m}
+function ring(i,col){var o=new T.Mesh(new T.RingGeometry(.3,.42,32),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.9,side:T.DoubleSide}));o.rotation.x=-Math.PI/2;o.position.set(cx(i),.03,cz(i));sc.add(o);RG.push(o)}
+function clr(){RG.forEach(function(o){sc.remove(o)});RG=[];A.forEach(function(m){m.sl=0})}
+function showSel(){clr();if(sel<0)return;M[sel].sl=1;var L=lg(sel);L.mv.forEach(function(j){ring(j,0x7bd88f)});L.jp.forEach(function(q){ring(q.to,0xff8a3d)})}
+function place(i,p){hand[p]--;mk(i,p,0)}
+function kill(i){var m=M[i];if(m){m.s='k';m.sl=0}g[i]=-1;M[i]=null}
+function move(i,j){var m=M[i];g[j]=g[i];g[i]=-1;M[j]=m;M[i]=null;if(m){m.ix=j;m.fr=m.position.clone();m.to=new T.Vector3(cx(j),R,cz(j));m.t=0;m.s='m';m.sl=0}}
+function end(){clr();sel=-1;ph=0;var a=tot(0),b=tot(1);
+if(!a||!b){over=true;msg('🏆 '+N[a?0:1]+' venceu! Capturou todas as peças.');return hud()}
+if(a<4&&b<4){over=true;msg('🤝 Empate: os dois ficaram com 3 peças ou menos.');return hud()}
+turn^=1;
+if(!can(turn)){over=true;msg(a==b?'🤝 Empate: ninguém pode jogar.':'🏁 Sem jogadas! '+N[a>b?0:1]+' vence por ter mais peças.');return hud()}
+hud();msg(N[turn]+', sua vez: coloque, mova ou capture.');if(AI&&turn==1)setTimeout(ai,1000)}
+function jump(s,q){var p=g[s],o=1-p;kill(q.m);move(s,q.to);
+if(ids(o).length){ph=1;sel=-1;clr();if(AI&&p==1){msg('💥 Marfim capturou duas peças!');setTimeout(ai,900)}else{msg('💥 Captura! Escolha outra peça adversária para remover.');ids(o).forEach(function(i){ring(i,0xff4d4d)})}}
+else{if(hand[o])hand[o]--;end()}}
+function pick(a){return a[Math.random()*a.length|0]}
+function ai(){if(over||!AI||turn!=1)return;
+if(ph){var e=ids(0),t=e.filter(function(i){return lg(i).jp.length});kill(pick(t.length?t:e));return end()}
+var js=[],ps=[],ms=[];ids(1).forEach(function(i){var L=lg(i);L.jp.forEach(function(q){js.push([i,q])});L.mv.forEach(function(j){ms.push([i,j])})});
+if(js.length){var k=pick(js);return jump(k[0],k[1])}
+if(hand[1])g.forEach(function(v,j){if(v<0)ps.push(j)});
+var sf=ps.filter(function(j){return!vul(j,1,-1)}),sm=ms.filter(function(a){return!vul(a[1],1,a[0])});
+if(sf.length&&(Math.random()<.65||!sm.length)){place(pick(sf),1);return end()}
+var m=sm.length?sm:ms;if(m.length){var q=pick(m);move(q[0],q[1]);return end()}
+place(pick(ps),1);end()}
+function act(i){if(over||(AI&&turn==1))return;
+if(ph){if(g[i]==1-turn){kill(i);end()}return}
+var p=turn;
+if(g[i]==p){sel=sel==i?-1:i;return showSel()}
+if(g[i]<0){
+if(sel>=0){var L=lg(sel);if(L.mv.indexOf(i)>=0){move(sel,i);return end()}var q=L.jp.filter(function(z){return z.to==i})[0];if(q)return jump(sel,q)}
+if(hand[p]>0){place(i,p);end()}else msg('Sem peças na mão: mova ou capture.')}}
+function reset(s){A.forEach(function(m){sc.remove(m)});A=[];M=[];clr();g=Array(30).fill(-1);hand=s?s.h.slice():[12,12];turn=0;ph=0;sel=-1;over=false;
+if(s)s.p.forEach(function(q,k){mk(q[1]*6+q[0],q[2],k*.18)});
+hud();msg(s?'Cenário carregado. É a vez de Ébano: clique numa casa ou peça.':'Novo jogo! Ébano começa: clique numa casa vazia para soltar uma peça.')}
+var rc=new T.Raycaster(),mp=new T.Vector2();
+rn.domElement.addEventListener('pointerdown',function(e){var b=this.getBoundingClientRect();mp.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);rc.setFromCamera(mp,cam);
+var h=rc.intersectObjects(A.filter(function(m){return m.visible&&m.s!='k'}).concat([top]))[0];if(!h)return;
+if(h.object===top){var c=Math.floor(h.point.x+3),r=Math.floor(h.point.z+2.5);if(ib(c,r))act(r*6+c)}else act(h.object.ix)});
+function rs(){var w=el.clientWidth,h=el.clientHeight;rn.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+addEventListener('resize',rs);rs();
+var ck=new T.Clock(),rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+(function lp(){requestAnimationFrame(lp);var dt=Math.min(ck.getDelta(),.05),t=ck.elapsedTime;
+A.forEach(function(m){if(m.dl>0){m.dl-=dt;if(m.dl<=0)m.visible=true;return}
+var s=m.s,y=m.position;
+if(s=='d'){m.vy-=28*dt;y.y+=m.vy*dt;m.rotation.z=m.wb*Math.min(1,(y.y-R)/1.5);if(y.y<=R){y.y=R;if(m.vy<-1.8)m.vy*=-.36;else{m.vy=0;m.s='i';m.rotation.z=0}}}
+else if(s=='m'){m.t+=dt/.42;var k=Math.min(m.t,1);y.x=m.fr.x+(m.to.x-m.fr.x)*k;y.z=m.fr.z+(m.to.z-m.fr.z)*k;y.y=R+Math.sin(Math.PI*k)*1.1;if(k>=1){y.y=R;m.s='d';m.vy=-3}}
+else if(s=='k'){y.y+=dt*4;m.scale.multiplyScalar(1-dt*3.5);m.rotation.y+=dt*9;if(m.scale.x<.06){sc.remove(m);m.rm=1}}
+else{y.y+=(R+(m.sl?.28:0)-y.y)*Math.min(1,dt*12);m.material.emissive.setHex(m.sl?0x4a2a0c:0)}});
+A=A.filter(function(m){return!m.rm});
+RG.forEach(function(o){o.scale.setScalar(1+.12*Math.sin(t*6))});
+cam.position.x=rm?0:Math.sin(t*.3)*.4;cam.lookAt(0,0,.2);rn.render(sc,cam)})();
+var kc=14,kr=new T.Mesh(new T.RingGeometry(.44,.5,32),new T.MeshBasicMaterial({color:0x4aa8ff,side:T.DoubleSide}));kr.rotation.x=-Math.PI/2;kr.visible=false;sc.add(kr);
+function kp(){kr.position.set(cx(kc),.05,cz(kc))}kp();
+el.addEventListener('focus',function(){kr.visible=true;kp();msg('Teclado: setas escolhem a casa, Enter joga ou seleciona.')});
+el.addEventListener('blur',function(){kr.visible=false});
+el.addEventListener('keydown',function(e){var c=kc%6,r=(kc/6)|0,k=e.key;if(k=='ArrowLeft')c--;else if(k=='ArrowRight')c++;else if(k=='ArrowUp')r--;else if(k=='ArrowDown')r++;else if(k=='Enter'||k==' '){e.preventDefault();return act(kc)}else return;e.preventDefault();if(ib(c,r)){kc=r*6+c;kp()}});
+API.reset=reset;
+var ob=new IntersectionObserver(function(e){if(e[0].isIntersecting){ob.disconnect();reset({p:[[1,1,0],[2,1,1],[4,0,0],[3,3,1],[1,3,0],[5,3,1],[2,4,0]],h:[8,9]});msg('Partida de exemplo: sua vez com Ébano. Toque em “Novo jogo” para começar do zero.')}},{threshold:.5});ob.observe(el)}
+if(window.THREE&&window.IntersectionObserver){try{init()}catch(e){$('#cv').textContent='Não foi possível iniciar o 3D neste navegador.'}}else $('#cv').textContent='Não foi possível carregar o 3D neste navegador.';
+hud();
+$('#nv').onclick=function(){API.reset&&API.reset(null)};
+$('#ai').onchange=function(){AI=this.checked;if(AI&&turn==1&&!over)setTimeout(ai,800)};
+// tutorial
+var S=[
+{t:'1 · O tabuleiro e as peças',x:'O Yoté usa 5 linhas × 6 colunas, e o tabuleiro começa vazio. Cada jogador tem 12 peças na mão: Ébano (escuras) e Marfim (claras). Vence quem capturar todas as peças do adversário.',b:'🎮 Começar partida',s:null},
+{t:'2 · Colocar uma peça',x:'Na sua vez você faz UMA ação. A primeira é soltar uma peça da mão em qualquer casa vazia: clique numa casa e veja a peça cair.',b:'🎯 Praticar',s:{p:[],h:[12,12]}},
+{t:'3 · Mover',x:'Clique numa peça sua: anéis verdes mostram as casas livres vizinhas. Ela anda uma casa por vez, para cima, baixo, esquerda ou direita. Diagonal não vale.',b:'🎯 Praticar',s:{p:[[2,2,0],[3,1,1],[0,4,1],[5,0,0]],h:[10,10]}},
+{t:'4 · Capturar',x:'Clique na peça escura da esquerda: o anel laranja mostra o salto sobre a peça clara vizinha, até a casa vazia logo atrás. Depois, remova mais uma peça clara à sua escolha. Toda captura vale duas peças!',b:'🎯 Praticar captura',s:{p:[[1,2,0],[2,2,1],[4,4,1],[5,0,1],[0,0,0]],h:[10,9]}},
+{t:'5 · Fim de jogo e dicas',x:'Ganha quem eliminar todas as peças do outro, as da mão incluídas. Se os dois ficarem com 3 ou menos, é empate. Dica: peças na mão só são capturadas quando você não tem nenhuma na mesa. Cuidado com peça que tem casa vazia atrás.',b:'🎮 Jogar partida completa',s:null}];
+var cur=0;
+function show(k){cur=k;$('#tt').textContent=S[k].t;$('#tx').textContent=S[k].x;$('#pr').textContent=S[k].b;Array.prototype.forEach.call($('#tabs').children,function(b,j){b.classList.toggle('on',j==k);b.setAttribute('aria-pressed',j==k)})}
+S.forEach(function(s,k){var b=document.createElement('button');b.textContent=k+1;b.setAttribute('aria-label','Passo '+(k+1)+': '+s.t.slice(4));b.onclick=function(){show(k)};$('#tabs').appendChild(b)});
+$('#pr').onclick=function(){API.reset&&API.reset(S[cur].s);$('#jogo').scrollIntoView()};
+show(0);
+// suporte
+var SYS='Você é o assistente do site “Yoté”. Responda em português do Brasil, de forma curta, simpática e clara (no máximo 6 frases). Fatos: Yoté é um jogo tradicional de estratégia da África Ocidental (Senegal, Mali, Burkina Faso), para 2 jogadores, ~10 min. Tabuleiro de 5 linhas × 6 colunas, começa vazio; cada jogador tem 12 peças, inicialmente na mão. Na vez: colocar uma peça em casa vazia, OU mover uma casa na horizontal/vertical para casa vazia, OU capturar saltando em linha reta sobre peça adversária adjacente até a casa vazia logo atrás; remove-se a peça saltada e mais uma peça adversária à escolha (da mesa; se não houver, da mão dele). Vence quem captura todas; empate se ambos ficam com 3 ou menos. Variantes: captura obrigatória ou não, capturas em sequência, Choko (5×5, Gâmbia). Não há registro preciso da origem; jogava-se com pedrinhas e gravetos em tabuleiros riscados no chão; um registro de 1955 diz que era tão popular no Senegal que gerou o verbo francês “yoter”. Parente do Choko e do Wali; o salto lembra as damas. Se não souber algo, diga que não tem certeza. Se a pergunta fugir do Yoté, traga gentilmente de volta ao tema.';
+var H=[],smP=(window.claude&&claude.use)?claude.use('sample'):Promise.resolve(null);
+smP.then(function(s){if(!s){$('#fm').hidden=$('#chips').hidden=$('.cs').hidden=true;add('Assistente indisponível aqui. Use o tutorial acima.','bb')}}).catch(function(){});
+function add(t,c){var d=document.createElement('div');d.className='b '+c;d.textContent=t;$('#chat').appendChild(d);d.scrollIntoView({block:'nearest'});return d}
+async function ask(q){if(!$('#ok').checked){$('#ok').focus();add('Marque a caixa de consentimento abaixo para usar o assistente.','bb');return}add(q,'bu');var b=add('Pensando…','bb');H.push({role:'user',content:q});
+var sm=await smP;if(!sm){b.textContent='Assistente indisponível.';H.pop();return}
+var ms=H.slice(-7).map(function(h){return{role:h.role,content:h.content}});ms[0].content=SYS+'\n\nPergunta: '+ms[0].content;
+try{var r=await sm(ms,{cache:false,modelTier:'quick',onText:function(o){b.textContent=o.text}});b.textContent=r.text;H.push({role:'assistant',content:r.text})}
+catch(e){b.textContent=e&&e.code=='not_granted'?'Sem permissão para o assistente. Use o tutorial acima.':'Não consegui responder agora. Tente de novo em instantes.';H.pop()}}
+['Como capturo uma peça?','Posso mover na diagonal?','De onde vem o Yoté?','Qual a melhor estratégia?'].forEach(function(q){var b=document.createElement('button');b.className='btn o';b.textContent=q;b.onclick=function(){ask(q)};$('#chips').appendChild(b)});
+$('#fm').onsubmit=function(e){e.preventDefault();var v=$('#q').value.trim();if(v){$('#q').value='';ask(v)}};
+// legal
+var CO={nome:'Iriam Gustavo',mail:'cristiansobral590@gmail.com'};
+document.querySelectorAll('[data-f]').forEach(function(e){e.textContent=CO[e.dataset.f]});
+function lo(){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName=='DETAILS'){d.open=true;d.scrollIntoView()}}
+addEventListener('hashchange',lo);lo();
+var cb=$('#cb');try{if(localStorage.getItem('yote-aviso'))cb.hidden=true}catch(e){}
+$('#ckok').onclick=function(){cb.hidden=true;try{localStorage.setItem('yote-aviso','1')}catch(e){}};
+$('#ckre').onclick=function(){cb.hidden=false;$('#ckok').focus()};
+// animação ao rolar
+var rv=document.querySelectorAll('.rv');
+if(window.IntersectionObserver){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15});rv.forEach(function(e,i){e.style.transitionDelay=(i%2)*.12+'s';io.observe(e)})}else rv.forEach(function(e){e.classList.add('in')});
+})();
+</script>
+</body>
+</html>
